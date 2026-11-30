@@ -1,7 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap');
-@font-face{font-family:粉圓體;src:url('https://cdn.jsdelivr.net/gh/justfont/open-huninn-font@master/font/jf-openhuninn-2.1.ttf') format('truetype');font-display:swap}
-:root{color-scheme:light;--bg:linear-gradient(135deg,#FFF0EA,#FFF7F4,#E3F1FA);--panel:#ffffffed;--text:#3D4050;--muted:#77828F;--accent:#AD7065;--peach:#F3B5A4;--blue:#576A7C;--button:#E7F1F7;--head:#F8EEEB;--line:#E7E9ED;--hover:#FFF0EA;--input:#F1F7FA;--shadow:0 8px 35px #576A7C14;--active:#49353A}
-:root[data-theme=dark]{color-scheme:dark;--bg:linear-gradient(135deg,#20232E,#292632,#253342);--panel:#2B303D;--text:#E5E7EF;--muted:#A4B1C4;--accent:#F3B5A4;--blue:#BBD8EB;--button:#363F50;--head:#40353F;--line:#424A59;--hover:#393441;--input:#252A36;--shadow:0 8px 35px #0003}
+
+@font-face{
+    font-family:粉圓體;src:url('https://cdn.jsdelivr.net/gh/justfont/open-huninn-font@master/font/jf-openhuninn-2.1.ttf') format('truetype');font-display:swap
+}
+:root{
+    color-scheme:light;--bg:linear-gradient(135deg,#FFF0EA,#FFF7F4,#E3F1FA);--panel:#ffffffed;--text:#3D4050;--muted:#77828F;--accent:#AD7065;--peach:#F3B5A4;--blue:#576A7C;--button:#E7F1F7;--head:#F8EEEB;--line:#E7E9ED;--hover:#FFF0EA;--input:#F1F7FA;--shadow:0 8px 35px #576A7C14;--active:#49353A}
+:root[data-theme=dark]{
+    color-scheme:dark;--bg:linear-gradient(135deg,#20232E,#292632,#253342);--panel:#2B303D;--text:#E5E7EF;--muted:#A4B1C4;--accent:#F3B5A4;--blue:#BBD8EB;--button:#363F50;--head:#40353F;--line:#424A59;--hover:#393441;--input:#252A36;--shadow:0 8px 35px #0003}
 *{box-sizing:border-box} [hidden]{display:none!important}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:粉圓體,'Zen Maru Gothic','Microsoft JhengHei',sans-serif}
 button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -21,3 +26,51 @@ body,header h1,.subtitle,.song-panel,.playlist-tabs button,#search,.filters butt
 .view-enter{animation:fadeUp .35s both}@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media(max-width:600px){header{padding:48px 15px 25px}.song-panel{width:calc(100% - 24px);padding:16px}.filters button,.view-switch button{padding:8px 12px}th,td{padding:12px 10px}tbody tr:hover td{padding-left:12px}.artist-header,.artist-song{padding:14px}.artist-song:hover{padding-left:20px}#theme-toggle{top:14px;right:14px;width:36px;height:36px;font-size:20px}#back-to-top{right:15px;bottom:15px;width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* =========================
+   標題音符與星星裝飾
+========================= */
+
+.header-ornament {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+
+    margin-bottom: 12px;
+
+    color: #D5A46E;
+    font-size: 14px;
+
+    animation: fadeUp 0.6s ease both;
+    transition: color 0.35s ease;
+}
+
+.header-ornament span:nth-child(2) {
+    font-size: 16px;
+}
+
+/* =========================
+   頁尾星星裝飾
+========================= */
+
+footer {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-align: center;
+    color: #9C99A6;
+
+    transition: color 0.35s ease;
+}
+
+/* =========================
+   深色模式
+========================= */
+
+body.dark-mode .header-ornament {
+    color: #F3B5A4;
+}
+
+body.dark-mode footer {
+    color: #A4B1C4;
+}
