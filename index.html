@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>柒夜的歌單 | Chiya's Song List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+    <div class="star-decoration" aria-hidden="true">
+        <span class="star star1">✧</span>
+        <span class="star star2">✦</span>
+        <span class="star star3">⋆</span>
+        <span class="star star4">☆</span>
+        <span class="star star5">✧</span>
+        <span class="star star6">✦</span>
+        <span class="star star7">⋆</span>
+        <span class="star star8">✧</span>
+        <span class="star star9">☆</span>
+        <span class="star star10">✦</span>
+    </div>
+
+    <h1>柒夜的歌單</h1>
+    <p class="subtitle">CHIYA'S SONG LIST</p>
+    <div class="title-decoration">⋆ ✧ ♫ ✧ ⋆</div>
+</header>
+    <main>
+        <section class="song-panel">
+
+            <input
+                type="text"
+                id="search"
+                placeholder="搜尋歌名或演唱者..."
+            >
+
+            <div class="filters">
+                <button class="active" data-lang="全部">全部</button>
+                <button data-lang="中文">中文</button>
+                <button data-lang="日文">日文</button>
+                <button data-lang="英文">英文</button>
+                <button data-lang="韓文">韓文</button>
+                <button data-lang="其他">其他</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>歌名</th>
+                        <th>演唱者</th>
+                    </tr>
+                </thead>
+                <tbody id="song-list"></tbody>
+            </table>
+
+            <p id="song-count">正在讀取歌單...</p>
+
+        </section>
+    </main>
+
+    <footer>
+        ✦ THANK YOU FOR LISTENING ✦
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
