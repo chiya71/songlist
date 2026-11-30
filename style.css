@@ -1,16 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap');
-
-@font-face{
-    font-family:粉圓體;src:url('https://cdn.jsdelivr.net/gh/justfont/open-huninn-font@master/font/jf-openhuninn-2.1.ttf') format('truetype');font-display:swap
-}
-:root{
-    color-scheme:light;--bg:linear-gradient(135deg,#FFF0EA,#FFF7F4,#E3F1FA);--panel:#ffffffed;--text:#3D4050;--muted:#77828F;--accent:#AD7065;--peach:#F3B5A4;--blue:#576A7C;--button:#E7F1F7;--head:#F8EEEB;--line:#E7E9ED;--hover:#FFF0EA;--input:#F1F7FA;--shadow:0 8px 35px #576A7C14;--active:#49353A}
-:root[data-theme=dark]{
-    color-scheme:dark;--bg:linear-gradient(135deg,#20232E,#292632,#253342);--panel:#2B303D;--text:#E5E7EF;--muted:#A4B1C4;--accent:#F3B5A4;--blue:#BBD8EB;--button:#363F50;--head:#40353F;--line:#424A59;--hover:#393441;--input:#252A36;--shadow:0 8px 35px #0003}
+@font-face{font-family:粉圓體;src:url('https://cdn.jsdelivr.net/gh/justfont/open-huninn-font@master/font/jf-openhuninn-2.1.ttf') format('truetype');font-display:swap}
+:root{color-scheme:light;--bg:linear-gradient(135deg,#FFF0EA,#FFF7F4,#E3F1FA);--panel:#ffffffed;--text:#3D4050;--muted:#77828F;--accent:#AD7065;--peach:#F3B5A4;--blue:#576A7C;--button:#E7F1F7;--head:#F8EEEB;--line:#E7E9ED;--hover:#FFF0EA;--input:#F1F7FA;--shadow:0 8px 35px #576A7C14;--active:#49353A}
+:root[data-theme=dark]{color-scheme:dark;--bg:linear-gradient(135deg,#20232E,#292632,#253342);--panel:#2B303D;--text:#E5E7EF;--muted:#A4B1C4;--accent:#F3B5A4;--blue:#BBD8EB;--button:#363F50;--head:#40353F;--line:#424A59;--hover:#393441;--input:#252A36;--shadow:0 8px 35px #0003}
 *{box-sizing:border-box} [hidden]{display:none!important}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:粉圓體,'Zen Maru Gothic','Microsoft JhengHei',sans-serif}
 button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-header{text-align:center;padding:65px 20px 35px;animation:fadeUp .5s both}h1{margin:0;color:var(--accent);font-size:clamp(28px,5vw,42px)}.subtitle{color:var(--muted);letter-spacing:3px;font-size:13px;margin:12px 0 0}
+header{text-align:center;padding:65px 20px 35px;animation:fadeUp .5s both}h1{margin:0;color:var(--accent);font-size:clamp(24px,4vw,32px);letter-spacing:6px}.subtitle{color:var(--muted);letter-spacing:3px;font-size:13px;margin:12px 0 0}
 .playlist-tabs{display:flex;justify-content:center;gap:30px;margin-bottom:24px;animation:fadeUp .5s both}.playlist-tabs button{position:relative;background:none;border:0;color:var(--muted);padding:10px 20px;font-size:17px}.playlist-tabs button::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:0;height:3px;background:var(--peach);border-radius:3px;transition:width .25s}.playlist-tabs button.active::after{width:65%}.playlist-tabs button.active,.playlist-tabs button:hover{color:var(--accent)}
 .song-panel{max-width:950px;margin:0 auto;width:calc(100% - 40px);padding:28px;background:var(--panel);border-radius:20px;box-shadow:var(--shadow);animation:fadeUp .55s both}
 #search{width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--input);color:var(--text)}#search::placeholder{color:var(--muted)}#search:focus{border-color:var(--blue);box-shadow:0 0 0 4px #BBD8EB30}
@@ -26,51 +21,14 @@ body,header h1,.subtitle,.song-panel,.playlist-tabs button,#search,.filters butt
 .view-enter{animation:fadeUp .35s both}@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media(max-width:600px){header{padding:48px 15px 25px}.song-panel{width:calc(100% - 24px);padding:16px}.filters button,.view-switch button{padding:8px 12px}th,td{padding:12px 10px}tbody tr:hover td{padding-left:12px}.artist-header,.artist-song{padding:14px}.artist-song:hover{padding-left:20px}#theme-toggle{top:14px;right:14px;width:36px;height:36px;font-size:20px}#back-to-top{right:15px;bottom:15px;width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ornament{color:var(--accent);letter-spacing:6px;margin:10px 0 0}.public-tools{display:flex;justify-content:flex-end;margin-bottom:12px}.public-tools button,.dialog-actions button{font:inherit;border:0;border-radius:9px;background:var(--button);color:var(--blue);padding:10px 15px}.song-link{font:inherit;color:inherit;border:0;background:none;text-align:left;padding:0;overflow-wrap:anywhere}.song-link:hover{color:var(--accent)}.favorite-mark{color:var(--accent)}#song-dialog{position:fixed;width:min(420px,calc(100% - 32px));border:1px solid var(--line);border-radius:20px;padding:30px;background:var(--panel);color:var(--text);box-shadow:var(--shadow)}#song-dialog::backdrop{background:#17203066}#dialog-close{position:absolute;right:12px;top:10px;border:0;background:none;color:var(--muted);font-size:24px}#dialog-title{color:var(--accent);overflow-wrap:anywhere}#dialog-artist,#dialog-message{color:var(--muted);overflow-wrap:anywhere}.dialog-actions{display:grid;gap:9px}.dialog-actions button:hover,.public-tools button:hover{background:var(--head);color:var(--accent)}@media(max-width:600px){.playlist-tabs{gap:8px}.playlist-tabs button{padding:10px 12px}}
+.request-banner{background:var(--button);color:var(--blue);padding:12px 16px;border-radius:10px;margin-bottom:12px;text-align:center;font-size:14px}#request-form{display:grid;gap:12px;margin-top:16px}#request-form label{display:grid;gap:5px;color:var(--muted);font-size:14px}#request-form input,#request-form textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--text)}#request-submit{border:0;border-radius:9px;background:var(--peach);color:var(--active);padding:12px}button:disabled{opacity:.55;cursor:not-allowed}#song-dialog{max-height:90dvh;overflow:auto}
 
-/* =========================
-   標題音符與星星裝飾
-========================= */
+.playlist-tabs{flex-wrap:wrap;gap:8px 20px}.queue-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px;color:var(--blue)}.queue-heading h2{font-size:19px;margin:0;color:var(--accent)}.queue-heading button,.queue-cancel{border:0;border-radius:8px;padding:8px 12px;background:var(--button);color:var(--blue)}.queue-card{display:flex;align-items:center;gap:12px;padding:16px;margin:8px 0;border-radius:12px;background:var(--button);overflow-wrap:anywhere}.queue-info{flex:1;min-width:0;display:grid;gap:5px}.queue-meta,.queue-empty,#queue-feedback,#queue-count{font-size:14px;color:var(--muted)}.queue-number{color:var(--accent);font-size:18px}.queue-cancel{background:var(--head);color:var(--accent)}#now-singing .queue-card{background:var(--head);color:var(--accent)}@media(max-width:480px){.playlist-tabs{gap:2px}.playlist-tabs button{padding:10px 9px;font-size:14px}.queue-card{flex-wrap:wrap}}
+#wish-panel h2{color:var(--accent)}#wish-form{display:grid;gap:12px}#wish-form label{display:grid;gap:5px;color:var(--muted)}#wish-form input,#wish-form textarea,#wish-sort{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--text);width:100%}#wish-sort{width:auto}#wish-form button{font:inherit;border:0;border-radius:9px;background:var(--peach);color:var(--active);padding:12px}#wish-feedback{color:var(--muted);overflow-wrap:anywhere}
 
-.header-ornament {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 28px;
+#letter-panel h2{color:var(--accent)}#letter-form{display:grid;gap:12px}#letter-form label{display:grid;gap:5px;color:var(--muted)}#letter-form input,#letter-form textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--text);width:100%}#letter-form button{font:inherit;border:0;border-radius:9px;background:var(--peach);color:var(--active);padding:12px}#letter-feedback{color:var(--muted);overflow-wrap:anywhere}
+#letter-count{color:var(--muted);text-align:right;margin:0;font-size:.85em}#letter-form button:disabled{opacity:.5;cursor:not-allowed}#letter-form textarea{resize:vertical;box-sizing:border-box}#letter-form input{box-sizing:border-box}
 
-    margin-bottom: 12px;
-
-    color: #D5A46E;
-    font-size: 14px;
-
-    animation: fadeUp 0.6s ease both;
-    transition: color 0.35s ease;
-}
-
-.header-ornament span:nth-child(2) {
-    font-size: 16px;
-}
-
-/* =========================
-   頁尾星星裝飾
-========================= */
-
-footer {
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-align: center;
-    color: #9C99A6;
-
-    transition: color 0.35s ease;
-}
-
-/* =========================
-   深色模式
-========================= */
-
-body.dark-mode .header-ornament {
-    color: #F3B5A4;
-}
-
-body.dark-mode footer {
-    color: #A4B1C4;
-}
+/* Collapsible navigation */
+#drawer-toggle{position:absolute;top:24px;left:24px;width:44px;height:44px;border:0;border-radius:50%;background:var(--button);color:var(--accent);font-size:23px;z-index:100}#drawer-shade{position:fixed;inset:0;background:#0007;z-index:200}#drawer{position:fixed;inset:0 auto 0 0;width:min(260px,85vw);background:var(--panel);box-shadow:var(--shadow);z-index:201;transform:translateX(-105%);visibility:hidden;transition:transform .25s,visibility .25s;overflow-y:auto;padding:18px 14px}#drawer.open{transform:translateX(0);visibility:visible}.drawer-open{overflow:hidden}.drawer-top{display:flex;align-items:center;justify-content:space-between;color:var(--accent);padding:4px 12px 18px}.drawer-top button{border:0;background:none;color:var(--accent);font-size:28px}#drawer .playlist-tabs{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0;animation:none}#drawer .playlist-tabs button{text-align:left;padding:12px;border-radius:9px;font-size:16px}#drawer .playlist-tabs button::after{display:none}#drawer .playlist-tabs button.active{background:var(--head);color:var(--accent)}#drawer .playlist-tabs button:hover{background:var(--hover)}.drawer-group{display:flex;align-items:center;gap:3px}.drawer-group [data-status]{flex:1}.drawer-group .expand-group{min-width:40px;text-align:center!important}.drawer-sub{display:grid;padding-left:28px;border-left:1px solid var(--line);margin-left:20px}.drawer-sub button{font-size:14px!important}#now-heading,#future-heading,#wish-heading{scroll-margin-top:20px}@media(max-width:480px){#drawer-toggle{top:16px;left:16px}}@media(prefers-reduced-motion:reduce){#drawer{transition:none}}

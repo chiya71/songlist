@@ -3,58 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>柒夜的歌單</title>
+<title>夜夜聲歌</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('chiya-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261201">
 </head>
 <body>
 <button id="theme-toggle" type="button" aria-label="切換深色模式"><span id="theme-icon" aria-hidden="true">☾</span></button>
-<header>
-    
-    <h1>柒夜的歌單</h1>
-    <p class="subtitle">CHIYA'S SONG LIST</p>
-    <div class="header-ornament">
-    <span> ✦ </span>
-    <span> ♫ </span>
-    <span> ✦ </span>
-</div>
-</header>
-<nav class="playlist-tabs" aria-label="歌單分類">
-    <button class="active" data-status="歌單">歌單</button><button data-status="練習中">練習中</button></nav>
-
-    <main class="song-panel">
-
-        <input id="search" type="search" aria-label="搜尋歌名或演唱者" placeholder="搜尋歌名或演唱者...">
-
-        <div class="filters">
-            <button class="active" data-lang="全部">全部
-                </button><button data-lang="中文">中文
-                </button><button data-lang="日文">日文
-                </button><button data-lang="英文">英文
-                </button><button data-lang="其他">其他
-                </button></div>
-<div class="view-switch">
-    <button class="active" data-view="list">
-        歌曲</button><button data-view="artist">
-        歌手</button></div>
-<div id="artist-filter" hidden>
-    <button id="clear-artist" type="button">
-        ← 返回全部歌曲</button><div class="selected-artist-info">
-            <h2 id="selected-artist-name">
-
-            </h2><p id="selected-artist-count">
-
-            </p>
-        </div>
-    </div>
-<div id="list-view">
-    <table><thead><tr><th scope="col" aria-sort="none"><button class="sort-button" data-sort="name">歌名 <span class="sort-arrow" aria-hidden="true">▾</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" data-sort="artist">演唱者 <span class="sort-arrow" aria-hidden="true">▾</span></button></th></tr></thead><tbody id="song-list"></tbody></table></div>
-<div id="artist-view" hidden>
-
-</div>
-<p id="song-count" aria-live="polite">歌單讀取中...</p>
+<header><h1>夜夜聲歌</h1><p class="ornament">✧ ♫ ✧</p><p class="subtitle">CHIYA'S SONG LIST</p></header>
+<button id="drawer-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="drawer">☰</button>
+<div id="drawer-shade" hidden></div><aside id="drawer" inert aria-label="導覽選單"><div class="drawer-top"><span>選單</span><button id="drawer-close" type="button" aria-label="關閉選單">×</button></div>
+<nav class="playlist-tabs" aria-label="歌單分類"><button class="active" data-status="歌單">♫　歌單</button><button data-status="練習中">♩　練習中</button><button data-status="收藏">♡　收藏</button><div class="drawer-group"><button data-status="點歌清單">♪　聲聲不息</button><button class="expand-group" type="button" aria-expanded="false" aria-controls="queue-links" aria-label="展開聲聲不息">▿</button></div><div class="drawer-sub" id="queue-links" hidden><button data-jump="now-heading">現在進行式</button><button data-jump="future-heading">未來進行式</button></div><div class="drawer-group"><button data-status="許願池">✧　柒願成真</button><button class="expand-group" type="button" aria-expanded="false" aria-controls="wish-links" aria-label="展開柒願成真">▿</button></div><div class="drawer-sub" id="wish-links" hidden><button data-jump="wish-heading">眾人的祈願</button></div><button data-status="匿名信箱">✉　柒柒私語</button></nav></aside>
+<main class="song-panel" id="songs-panel">
+<div class="request-banner" id="request-status" role="status">點歌狀態讀取中…</div><div class="public-tools"><button id="random-song" type="button">♫ 隨機選歌</button></div><input id="search" type="search" aria-label="搜尋歌名或歌手" placeholder="搜尋歌名或歌手...">
+<div class="filters"><button class="active" data-lang="全部">全部</button><button data-lang="中文">中文</button><button data-lang="日文">日文</button><button data-lang="英文">英文</button><button data-lang="韓文">韓文</button><button data-lang="其他">其他</button></div>
+<div class="view-switch"><button class="active" data-view="list">歌曲</button><button data-view="artist">歌手</button></div>
+<div id="artist-filter" hidden><button id="clear-artist" type="button">← 返回全部歌曲</button><div class="selected-artist-info"><h2 id="selected-artist-name"></h2><p id="selected-artist-count"></p></div></div>
+<div id="list-view"><table><thead><tr><th scope="col" aria-sort="none"><button class="sort-button" data-sort="name">歌名 <span class="sort-arrow" aria-hidden="true">▾</span></button></th><th scope="col" aria-sort="none"><button class="sort-button" data-sort="artist">歌手 <span class="sort-arrow" aria-hidden="true">▾</span></button></th></tr></thead><tbody id="song-list"></tbody></table></div>
+<div id="artist-view" hidden></div><p id="song-count" aria-live="polite">歌單讀取中...</p>
 </main>
-<footer> ✦ THANK YOU FOR LISTENING ✦ </footer>
+<section class="song-panel" id="queue-panel" hidden aria-label="點歌清單">
+<div class="request-banner" id="queue-status" role="status">點歌狀態讀取中…</div>
+<div class="queue-heading"><h2 id="now-heading">✧ 現在進行式 ✧</h2><button id="queue-refresh" type="button">重新整理</button></div>
+<p class="section-description">現在正在唱的歌</p><div id="now-singing"></div><div class="queue-heading"><h2 id="future-heading">未來進行式</h2><span id="queue-count"></span></div><p class="section-description">接下來要唱的歌</p><div id="queue-list"></div><p id="queue-feedback" role="status"></p>
+</section>
+<section class="song-panel" id="wish-panel" hidden><h2>✧ 柒願成真 ✧</h2><p>可以許願希望我學什麼歌，但會不會學看我心情 *ଘ(੭*ˊᵕˋ)੭* ੈ✩‧₊˚</p><form id="wish-form"><label>歌名<input id="wish-title" required maxlength="200"></label><label>歌手<input id="wish-artist" required maxlength="200"></label><label>暱稱（選填）<input id="wish-name" maxlength="30"></label><label>歌曲連結（選填）<input id="wish-link" type="url" maxlength="500"></label><label>推薦理由（選填，只有柒夜看的到喔）<textarea id="wish-reason" maxlength="1000" rows="3"></textarea></label><button type="submit">送出許願</button></form><p id="wish-feedback" role="status"></p><div class="queue-heading"><h2 id="wish-heading">眾人的祈願</h2><select id="wish-sort" aria-label="排序"><option value="popular">呼聲最高</option><option value="new">新的願望</option></select></div><p class="section-description">許願池，會不會願望成真呢?</p><div id="wish-list"></div></section><section class="song-panel" id="letter-panel" hidden aria-label="柒柒私語"><h2>✧ 柒柒私語 ✧</h2><p>有什麼想偷偷跟我說的嗎？<br>這裡的悄悄話，只有我看得到喔 ✧(⁰▿⁰)✧</p><p id="letter-status" class="request-banner" role="status">收信狀態讀取中…</p><form id="letter-form"><label>暱稱（選填）<input id="letter-name" maxlength="30" placeholder="匿名"></label><label>信件內容<textarea id="letter-body" required maxlength="1000" rows="7" placeholder="想說的話…"></textarea></label><p id="letter-count">0 / 1000</p><button id="letter-send" type="submit" disabled>寄出信件</button></form><p id="letter-feedback" role="status"></p></section><dialog id="song-dialog" aria-labelledby="dialog-title"><button id="dialog-close" type="button" aria-label="關閉">×</button><h2 id="dialog-title"></h2><p id="dialog-artist"></p><div class="dialog-actions"><button id="request-song" type="button" disabled>點歌</button><button id="favorite-song" type="button"></button><button id="copy-song" type="button">複製歌名及歌手</button><button id="reroll-song" type="button" hidden>再抽一首</button></div><form id="request-form" hidden><label>暱稱<input id="request-nickname" maxlength="30" placeholder="匿名（選填）"></label><label id="request-message-label">留言（僅管理員可讀）<textarea id="request-message" maxlength="1000" rows="3"></textarea></label><button id="request-submit" type="submit">送出點歌</button></form><p id="dialog-message" role="status"></p></dialog><footer>✦ THANK YOU FOR LISTENING ✦</footer>
 <button id="back-to-top" type="button" aria-label="返回頂端" title="返回頂端"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12L12 5L19 12"/></svg></button>
-<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script><script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="script.js?v=20261201"></script>
 </body></html>
